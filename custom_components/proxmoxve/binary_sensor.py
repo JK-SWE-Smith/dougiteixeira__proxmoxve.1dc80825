@@ -332,6 +332,7 @@ class ProxmoxBinarySensorEntity(ProxmoxEntity, BinarySensorEntity):
         return data_value in self.entity_description.on_value
 
     @property
-    def available(self) -> bool:
-        """Return sensor availability."""
-        return super().available and self.coordinator.data is not None
+    @property
+        def available(self) -> bool:
+            """Return sensor availability."""
+            return self.coordinator.last_update_success and self.coordinator.data is not None

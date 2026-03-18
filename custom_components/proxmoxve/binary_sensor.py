@@ -32,16 +32,13 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, kw_only=True)
-class ProxmoxBinarySensorEntityDescription(
-    ProxmoxEntityDescription, BinarySensorEntityDescription
-):
+@dataclass(frozen=True, kw_only=True)
+class ProxmoxBinarySensorEntityDescription(ProxmoxEntityDescription,
+    BinarySensorEntityDescription):
     """Class describing Proxmox binarysensor entities."""
-
     on_value: list | None = None
     inverted: bool | None = False
-    api_category: ProxmoxType | None = (
-        None  # Set when the sensor applies to only QEMU or LXC, if None applies to both.
-    )
+    api_category: ProxmoxType | None = None
 
 
 PROXMOX_BINARYSENSOR_NODES: Final[tuple[ProxmoxBinarySensorEntityDescription, ...]] = (

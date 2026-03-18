@@ -32,16 +32,13 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, kw_only=True)
-class ProxmoxBinarySensorEntityDescription(
-    ProxmoxEntityDescription, BinarySensorEntityDescription
-):
+@dataclass(frozen=True, kw_only=True)
+class ProxmoxBinarySensorEntityDescription(ProxmoxEntityDescription,
+    BinarySensorEntityDescription):
     """Class describing Proxmox binarysensor entities."""
-
     on_value: list | None = None
     inverted: bool | None = False
-    api_category: ProxmoxType | None = (
-        None  # Set when the sensor applies to only QEMU or LXC, if None applies to both.
-    )
+    api_category: ProxmoxType | None = None
 
 
 PROXMOX_BINARYSENSOR_NODES: Final[tuple[ProxmoxBinarySensorEntityDescription, ...]] = (
@@ -332,6 +329,7 @@ class ProxmoxBinarySensorEntity(ProxmoxEntity, BinarySensorEntity):
         return data_value in self.entity_description.on_value
 
     @property
-    def available(self) -> bool:
-        """Return sensor availability."""
-        return super().available and self.coordinator.data is not None
+    @property
+        def available(self) -> bool:
+            """Return sensor availability."""
+            return self.coordinator.last_update_success and self.coordinator.data is not None

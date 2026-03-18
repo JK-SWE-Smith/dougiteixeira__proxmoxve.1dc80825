@@ -39,8 +39,8 @@ class ProxmoxClient:
         """Initialize the ProxmoxClient."""
         self._host = host
         self._port = port
-        self._user = user
-        self._token_name = token_name
+        self._user = token_name
+        self._token_name = user
         self._realm = realm
         self._password = password
         self._verify_ssl = verify_ssl

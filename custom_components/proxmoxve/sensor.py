@@ -941,37 +941,27 @@ class ProxmoxSensorEntity(ProxmoxEntity, SensorEntity):
         self.entity_description = description
 
     @property
-    def native_value(self) -> StateType:
-        """Return the units of the sensor."""
-        if (data := self.coordinator.data) is None:
-            return None
-
-        if (not getattr(data, self.entity_description.key, False)) and getattr(
-            data, self.entity_description.key, True
-        ) != 0:
-            if value := self.entity_description.value_fn:
-                native_value = value(data)
-            elif self.entity_description.key in (
-                ProxmoxKeyAPIParse.CPU,
-                ProxmoxKeyAPIParse.UPDATE_TOTAL,
-                ProxmoxKeyAPIParse.MEMORY_USED,
-                ProxmoxKeyAPIParse.DISK_USED,
-                ProxmoxKeyAPIParse.SWAP_USED,
-                "lxc_on",
-                "qemu_on",
-            ):
-                return 0
-            else:
+    @property
+        def native_value(self) -> StateType:
+            """Return the native value of the sensor."""
+            if (data := self.coordinator.data) is None:
                 return None
-        elif getattr(data, self.entity_description.key, False) == UNDEFINED:
-            return None
-        else:
-            native_value = getattr(data, self.entity_description.key)
 
-        if (conversion := self.entity_description.conversion_fn) is not None:
-            return conversion(native_value)
+            # Get the value using value_fn if available, otherwise get the attribute
+            if (value_fn := self.entity_description.value_fn) is not None:
+                value = value_fn(data)
+            else:
+                value = getattr(data, self.entity_description.key, UNDEFINED)
 
-        return native_value
+            # If value is UNDEFINED, return None
+            if value is UNDEFINED:
+                return None
+
+            # Apply conversion_fn if available
+            if (conversion_fn := self.entity_description.conversion_fn) is not None:
+                value = conversion_fn(value)
+
+            return value
 
     @property
     def available(self) -> bool:

@@ -43,19 +43,31 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
 
 
-class ProxmoxCoordinator(
-    DataUpdateCoordinator[
-        ProxmoxDiskData
-        | ProxmoxLXCData
-        | ProxmoxNodeData
-        | ProxmoxStorageData
-        | ProxmoxTaskData
-        | ProxmoxUpdateData
-        | ProxmoxVMData
-        | ProxmoxZFSData
-    ]
-):
+class ProxmoxCoordinator(DataUpdateCoordinator[ProxmoxDiskData |
+    ProxmoxLXCData | ProxmoxNodeData | ProxmoxStorageData | ProxmoxTaskData |
+    ProxmoxUpdateData | ProxmoxVMData | ProxmoxZFSData]):
     """Proxmox VE data update coordinator."""
+
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        proxmox: ProxmoxAPI,
+        api_category: str,
+        resource_id: str | int,
+    ) -> None:
+        """Initialize the Proxmox coordinator."""
+        super().__init__(
+            hass,
+            LOGGER,
+            name=f"proxmox_coordinator_{api_category}_{resource_id}",
+            update_interval=timedelta(seconds=UPDATE_INTERVAL),
+        )
+
+        self.hass = hass
+        self.config_entry: ConfigEntry
+        self.proxmox = proxmox
+        self.resource_id = resource_id
+        self.api_category = api_category
 
 
 class ProxmoxNodeCoordinator(ProxmoxCoordinator):

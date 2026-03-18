@@ -974,9 +974,10 @@ class ProxmoxSensorEntity(ProxmoxEntity, SensorEntity):
         return native_value
 
     @property
-    def available(self) -> bool:
-        """Return sensor availability."""
-        return super().available and self.coordinator.data is not None
+    @property
+        def available(self) -> bool:
+            """Return sensor availability."""
+            return self.coordinator.data is not None
 
     @property
     def extra_state_attributes(self) -> Mapping[str, Any] | None:

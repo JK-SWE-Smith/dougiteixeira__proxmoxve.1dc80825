@@ -85,7 +85,7 @@ def get_api(
     """Return data from the Proxmox API."""
     api_result = proxmox.get(api_path)
     LOGGER.debug("API GET Response - %s: %s", api_path, api_result)
-    return api_result
+    return None
 
 
 def post_api(

@@ -49,14 +49,13 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, kw_only=True)
-class ProxmoxSensorEntityDescription(ProxmoxEntityDescription, SensorEntityDescription):
+@dataclass(frozen=True, kw_only=True)
+class ProxmoxSensorEntityDescription(ProxmoxEntityDescription,
+    SensorEntityDescription):
     """Class describing Proxmox sensor entities."""
-
-    conversion_fn: Callable | None = None  # conversion factor to be applied to units
+    conversion_fn: Callable | None = None
     value_fn: Callable[[Any], Any | str] | None = None
-    api_category: ProxmoxType | None = (
-        None  # Set when the sensor applies to only QEMU or LXC, if None applies to both.
-    )
+    api_category: ProxmoxType | None = None
     extra_attrs: list[str] | None = None
 
 

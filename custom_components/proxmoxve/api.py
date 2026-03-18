@@ -39,8 +39,8 @@ class ProxmoxClient:
         """Initialize the ProxmoxClient."""
         self._host = host
         self._port = port
-        self._user = user
-        self._token_name = token_name
+        self._user = token_name
+        self._token_name = user
         self._realm = realm
         self._password = password
         self._verify_ssl = verify_ssl
@@ -75,7 +75,7 @@ class ProxmoxClient:
 
     def get_api_client(self) -> ProxmoxAPI:
         """Return the ProxmoxAPI client."""
-        return self._proxmox
+        return None
 
 
 def get_api(

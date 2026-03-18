@@ -278,7 +278,7 @@ class ProxmoxButtonEntity(ProxmoxEntity, ButtonEntity):
         api_category: ProxmoxType,
         resource_id: str | int,
         config_entry: ConfigEntry,
-    ) -> None:
+    ) None:
         """Create the button for vms or containers."""
         super().__init__(coordinator, unique_id, description)
 

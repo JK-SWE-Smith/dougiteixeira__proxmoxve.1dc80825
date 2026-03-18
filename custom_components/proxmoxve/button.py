@@ -30,12 +30,11 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, kw_only=True)
-class ProxmoxButtonEntityDescription(ProxmoxEntityDescription, ButtonEntityDescription):
+@dataclass(frozen=True, kw_only=True)
+class ProxmoxButtonEntityDescription(ProxmoxEntityDescription,
+    ButtonEntityDescription):
     """Class describing Proxmox buttons entities."""
-
-    api_category: ProxmoxType | None = (
-        None  # Set when the sensor applies to only QEMU or LXC, if None applies to both.
-    )
+    api_category: ProxmoxType | None = None
 
 
 PROXMOX_BUTTON_NODE: Final[tuple[ProxmoxButtonEntityDescription, ...]] = (
@@ -317,9 +316,10 @@ class ProxmoxButtonEntity(ProxmoxEntity, ButtonEntity):
         self._button_press_funct = _button_press
 
     @property
-    def available(self) -> bool:
-        """Return sensor availability."""
-        return super().available and self.coordinator.data is not None
+    @property
+        def available(self) -> bool:
+            """Return sensor availability."""
+            return self.coordinator.data is not None
 
     def press(self) -> None:
         """Press the button."""

@@ -30,12 +30,11 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, kw_only=True)
-class ProxmoxButtonEntityDescription(ProxmoxEntityDescription, ButtonEntityDescription):
+@dataclass(frozen=True, kw_only=True)
+class ProxmoxButtonEntityDescription(ProxmoxEntityDescription,
+    ButtonEntityDescription):
     """Class describing Proxmox buttons entities."""
-
-    api_category: ProxmoxType | None = (
-        None  # Set when the sensor applies to only QEMU or LXC, if None applies to both.
-    )
+    api_category: ProxmoxType | None = None
 
 
 PROXMOX_BUTTON_NODE: Final[tuple[ProxmoxButtonEntityDescription, ...]] = (

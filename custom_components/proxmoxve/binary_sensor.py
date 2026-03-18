@@ -318,18 +318,24 @@ class ProxmoxBinarySensorEntity(ProxmoxEntity, BinarySensorEntity):
         self._attr_device_info = info_device
 
     @property
-    def is_on(self) -> bool:
-        """Return the state of the binary sensor."""
-        if (data := self.coordinator.data) is None:
-            return False
-
-        if not (data_value := getattr(data, self.entity_description.key)):
-            return False
-
-        if self.entity_description.inverted:
-            return data_value not in self.entity_description.on_value
-
-        return data_value in self.entity_description.on_value
+    @property
+        def is_on(self) -> bool:
+            """Return the state of the binary sensor."""
+            # Get the value from coordinator data using the entity's key
+            raw_value = getattr(self.coordinator.data, self.entity_description.key, None)
+        
+            # If on_value is not defined, return False
+            if self.entity_description.on_value is None:
+                return False
+        
+            # Check if the raw value is in the on_value list
+            is_on = raw_value in self.entity_description.on_value
+        
+            # Apply inversion if configured
+            if self.entity_description.inverted:
+                return not is_on
+        
+            return is_on
 
     @property
     def available(self) -> bool:

@@ -317,9 +317,10 @@ class ProxmoxButtonEntity(ProxmoxEntity, ButtonEntity):
         self._button_press_funct = _button_press
 
     @property
-    def available(self) -> bool:
-        """Return sensor availability."""
-        return super().available and self.coordinator.data is not None
+    @property
+        def available(self) -> bool:
+            """Return sensor availability."""
+            return self.coordinator.data is not None
 
     def press(self) -> None:
         """Press the button."""

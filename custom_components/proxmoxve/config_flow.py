@@ -75,7 +75,7 @@ SCHEMA_HOST_FULL: vol.Schema = SCHEMA_HOST_BASE.extend(SCHEMA_HOST_SSL.schema).e
 )
 
 
-class ProxmoxOptionsFlowHandler(config_entries.OptionsFlow):
+class ProxmoxOptionsFlowHandler():
     """Config flow options for ProxmoxVE."""
 
     def __init__(self) -> None:

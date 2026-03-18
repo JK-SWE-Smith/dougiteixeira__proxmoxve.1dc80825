@@ -251,7 +251,7 @@ class ProxmoxNodeCoordinator(ProxmoxCoordinator):
         raise UpdateFailed(msg)
 
 
-class ProxmoxQEMUCoordinator(ProxmoxCoordinator):
+class ProxmoxQEMUCoordinator():
     """Proxmox VE QEMU data update coordinator."""
 
     def __init__(

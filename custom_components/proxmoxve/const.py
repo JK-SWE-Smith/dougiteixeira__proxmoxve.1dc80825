@@ -43,7 +43,7 @@ class ProxmoxType(StrEnum):
 
     Proxmox = "proxmox"
     Node = "node"
-    QEMU = "qemu"
+    QEMU = "Qemu"
     LXC = "lxc"
     Storage = "storage"
     Update = "update"

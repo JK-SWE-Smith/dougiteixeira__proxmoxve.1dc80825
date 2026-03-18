@@ -342,7 +342,7 @@ class ProxmoxQEMUCoordinator(ProxmoxCoordinator):
         )
 
 
-class ProxmoxLXCCoordinator(ProxmoxCoordinator):
+class ProxmoxLXCCoordinator():
     """Proxmox VE LXC data update coordinator."""
 
     def __init__(

@@ -53,26 +53,6 @@ class ProxmoxClient:
         """
         user_id = self._user if "@" in self._user else f"{self._user}@{self._realm}"
 
-        if self._token_name:
-            self._proxmox = ProxmoxAPI(
-                self._host,
-                port=self._port,
-                user=user_id,
-                token_name=self._token_name,
-                token_value=self._password,
-                verify_ssl=self._verify_ssl,
-                timeout=30,
-            )
-        else:
-            self._proxmox = ProxmoxAPI(
-                self._host,
-                port=self._port,
-                user=user_id,
-                password=self._password,
-                verify_ssl=self._verify_ssl,
-                timeout=30,
-            )
-
     def get_api_client(self) -> ProxmoxAPI:
         """Return the ProxmoxAPI client."""
         return self._proxmox

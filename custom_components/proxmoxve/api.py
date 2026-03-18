@@ -75,7 +75,7 @@ class ProxmoxClient:
 
     def get_api_client(self) -> ProxmoxAPI:
         """Return the ProxmoxAPI client."""
-        return self._proxmox
+        return None
 
 
 def get_api(

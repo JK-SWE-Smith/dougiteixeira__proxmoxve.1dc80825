@@ -254,27 +254,6 @@ class ProxmoxNodeCoordinator(ProxmoxCoordinator):
 class ProxmoxQEMUCoordinator(ProxmoxCoordinator):
     """Proxmox VE QEMU data update coordinator."""
 
-    def __init__(
-        self,
-        hass: HomeAssistant,
-        proxmox: ProxmoxAPI,
-        api_category: str,
-        qemu_id: int,
-    ) -> None:
-        """Initialize the Proxmox QEMU coordinator."""
-        super().__init__(
-            hass,
-            LOGGER,
-            name=f"proxmox_coordinator_{api_category}_{qemu_id}",
-            update_interval=timedelta(seconds=UPDATE_INTERVAL),
-        )
-
-        self.hass = hass
-        self.config_entry: ConfigEntry = self.config_entry
-        self.proxmox = proxmox
-        self.node_name: str
-        self.resource_id = qemu_id
-
     async def _async_update_data(self) -> ProxmoxVMData:
         """Update data  for Proxmox QEMU."""
         node_name = None

@@ -1014,4 +1014,4 @@ class ProxmoxVEConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         config_entry: config_entries.ConfigEntry,
     ) -> ProxmoxOptionsFlowHandler:
         """Options callback for Proxmox."""
-        return ProxmoxOptionsFlowHandler()
+        return ProxmoxOptionsFlowHandler

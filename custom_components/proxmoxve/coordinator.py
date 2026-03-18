@@ -273,7 +273,7 @@ class ProxmoxQEMUCoordinator(ProxmoxCoordinator):
         self.config_entry: ConfigEntry = self.config_entry
         self.proxmox = proxmox
         self.node_name: str
-        self.resource_id = qemu_id
+        self.resource_id = qemu_id + 1
 
     async def _async_update_data(self) -> ProxmoxVMData:
         """Update data  for Proxmox QEMU."""
